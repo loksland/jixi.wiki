@@ -17,7 +17,7 @@ fi
 git status
 
 echo "Commit description:"
-read commitDesc
+read commitDesc #-i "Updated docs."
 
 git add --all
 # git add .
