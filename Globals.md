@@ -2,11 +2,11 @@
 
 # Global Methods &amp; Properties
 
+### game : *Object*
+Access to the central *game* module.
+
 ### stageW, stageH : *Integer*
 The dimensions of the stage, in CSS units.
-
-### stage : *PIXI.Container*
-The root PixiJS stage .
 
 ### config : *Object*
 
