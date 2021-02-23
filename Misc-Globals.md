@@ -1,6 +1,8 @@
 
 ### PixiJS global convenience aliases 
 
+These variables are defined in the `window`
+
 `Sprite` PIXI.Sprite  
 `Point` PIXI.Point  
 `Rectangle` PIXI.Rectangle  
