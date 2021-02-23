@@ -10,6 +10,7 @@
 - *Btn* [Docs](Class-Btn) 
 - *Scene* [Docs](Class-Scene) 
 - *Camera* [Docs](Class-Camera) 
+- *Sprite* [Docs](Class-Sprite) 
 
 ## Utilites
 - *utils* [Docs](Utils-utils) 
