@@ -2,7 +2,7 @@
 # jixi 
 
 ## Core properties 
-- *scaler* (class instance) [Docs](./class/Btn.md)
+- *scaler* (class instance) [Docs](./class/Btn)
 - *ui* (class instance) 
 - *nav* (class instance) 
 
