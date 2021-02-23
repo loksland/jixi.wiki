@@ -9,7 +9,8 @@ The camera is a `PIXI.Container` set up for panning around a visual scene that e
 Request a camera for your scene with in the constructor argument. 
 - The camera can then be accessed with `this.camera`.
 
-```
+Example:
+```js
 // Scene 
 
 export default class MyScene extends Scene {
@@ -22,7 +23,7 @@ export default class MyScene extends Scene {
       
       this.camera.maxVisibleY = stageH;
       
-      ...
+      // ...
       
     }
     
