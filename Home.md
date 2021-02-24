@@ -17,5 +17,3 @@
 - *Globals* [Docs](Utils-Globals) 
 - *Extensions* [Docs](Utils-Extensions) 
 
-## Properties
-- *stageW*, *stageH* (float) access to the `scaler` class stage dimension properties, in pts.
