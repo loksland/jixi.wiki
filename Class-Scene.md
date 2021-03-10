@@ -5,7 +5,7 @@ The scene class represents a distinct screen in the application.
 
 Scenes are loaded and displayed by the `nav`, and are closely coupled to this class.
 
-## Constructor methods 
+## Initiation methods 
 
 ### constructor(sceneData, psdID = null, bgColor = 0x000000, createCamera = false)
 Called when class instance is created, before being added to stage.
@@ -29,7 +29,7 @@ constructor(sceneData){
 Called after class is added to stage. 
 - *event* (event) to be passed to the super 
 
-Note: `this.ready()` is needs to be called before new scene is brought on.
+Note: `this.ready()` needs to be called before new scene is brought on.
 
 Subclass example:
 ```js
@@ -45,6 +45,7 @@ didLoad(ev){
   
 }
 ```
+
 
 ## Lifecycle methods
 
@@ -88,6 +89,22 @@ dispose(){
   // Call super method *after* clean up. 
   
   super.dispose();
+  
+}
+```
+
+## Resize methods 
+
+### shouldReloadOnStageResize(stageW, stageH) 
+
+Override this method and return false to prevent the *nav* from automatically reloading the scene 
+when a stage resize is detected. 
+
+Usage:
+```js
+shouldReloadOnStageResize(stageW, stageH){
+  
+  return false;
   
 }
 ```

@@ -20,9 +20,10 @@ Configures how layouts will be translated to the screen.
 - *artboardProjectionParams* (object) used to create the artboard projections.  
   `default` and `ui` should be present.
   - *alignment* (object,{x:%int%,y:%int%}) -1 (left/top) 0:(centered) 1:(right/bottom) 
+  - *scaleFn* (function(stageW,stageH)) will call a function to calculate the scale for the projection. 
   - *scaleToFit* (string) `w` / `h` / `contain` / `cover` (case insensitive). 
-  - *minDensity* (float) limits up scaling. Eg. 1.0 will scale no larger than SD on retina. 
   - *matchProjScale* (string) projection slug to match the scale of other projection before applying own limits 
+  - *minDensity* (float) limits up scaling. Eg. 1.0 will scale no larger than SD on retina.
   - *pinToProj* (string) projection slug to be used for positioning
   - *minScale* (float) minimum scale. `1.0` will match PSD.
   - *maxScale* (float) maximum scale. 
@@ -57,122 +58,71 @@ Eg.
 ```js
 let tenPt = scaler.scaleFactor * 10.0*0.5; // Convert 10px in a retina PSD to screen points
 ```
+## Events 
 
+- The scaler will fire resize events when stage dimensions change. 
+- The **nav** class will listen for these changes and attempt to reload the current scene/s by calling `shouldReloadOnStageResize(stageW,stageH)` on each.
 
+### resize
 
+Called when stage is resized. The call frequency of method is debounced (throttled).
+Note: This call is made *after* `scaler.stageW` and `scaler.stageH` properties have been updated.
 
+Callbacks will receive the following parameters:
+- *stageW* (int) the new stage width
+- *stageH* (int) the new stage height
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- - - 
-
-
-
-## Methods
-
-### ui.registerPsdInfo(psdData)
-
-Pass the exported PSD JSON data to the `ui` class.
-
-Example:
-```js 
-ui.registerPsdInfo(utils.requireAll(require.context('./ui', false, /.json$/)))
-```
-
-### %display_obj_class%.fromTx(txPath)
-
-Loads supplied texture to target class automatically scaled and positioned based on the projection properties of the `scaler` class.
-
-- *txPath* (string) a reference to the containing PSD document and name, separated by a fwd slash.
-
-*Returns*
-
-- *added* (DisplayObject) Display object instance
-
-Example:
+Usage:
 ```js
-const ico = Sprite.fromTx('home.psd/icon'); 
-```
 
-Supported display objects:
-- *Sprite* - `layer` in PSD. (`.img` is assumed)
-- *Container* - `layer.div` in PSD.
-- *Text* - `layer.tf` in PSD. 
-- *Btn* - `layer.btn` in PSD. 
-- *Graphics* - `layer.rect` in PSD. 
+scaler.on('resize', onStageResize);
 
-### ui.addArt(txNameGlobArguments)
-
-Will add all matching textures to the calling instance according to nesting, scale and position settings in the PSD export data and `scaler` class.
-
-This method is usually called by a `scene` (or `camera`) and will load textures found in the PSD associated with the scene via the `psdID` property.
-
-Nested display objects (display objects within display objects) are automatically added as well.
-
-- **txNameGlobArguments** (string) optional textures to include / exclude.  
-  Accepts wildcard filtering Eg. `*_tx_suffix`, `!tf_match*`, `tx_prefix_*`
-
-Returns:
-
-- *added* (array) An array of display objects added to the calling instance.
-- All display objects added will also be appended to a property called `art` of the calling instance, in a lookup object by texture name.
-
-Example: 
-```js
-didLoad(ev){
-  
-  super.didLoad(ev)
-  
-  const added = this.addArt('!healthbar', 'player_*', '!mountains*');
-  
-  const head = this.art.player_head; // Access added display object
+function onStageResize(stageW, stageH){
   
   // ...
   
 }
+
 ```
 
-### registerFonts(fontConfig)
-
-Assign webfonts to be used within the app. 
-
-- *fontConfig* (object) a list of font settings
-  - *fontURL* the URL to the Google Font. (Only Google fonts are supported)
-  - *psdFontName* the name of the font coming from PSD data
-  - *fallbacks* list of CSS fonts to use as backup 
-
-Example:
+Cancel event listener:
 ```js
-let fonts = {
-  body: {
-    fontURL: 'https://fonts.googleapis.com/css?family=Lato&display=swap', 
-    psdFontName: 'Lato-Regular',
-    fallbacks: ['Georgia', 'Times', 'Times New Roman', 'serif'] // Font family fallbacks
-  },
-  headingRegular: {
-    fontURL: 'https://fonts.googleapis.com/css?family=Gorditas&display=swap', 
-    psdFontName: 'Gorditas-Regular',
-    fallbacks: ['Georgia', 'Times', 'Times New Roman', 'serif'] // Font family fallbacks
-  },
-  heading: {
-    fontURL: 'https://fonts.googleapis.com/css?family=Gorditas&display=swap', 
-    psdFontName: 'Gorditas-Bold',
-    fallbacks: ['GillSans', 'Calibri', 'Trebuchet', 'sans-serif'] // Font family fallbacks
-  }
-}
-ui.registerFonts(fonts);
+scaler.off('resize', onStageResize);
 ```
+
+### resize_immediate
+
+Called when stage is resized, though the call is not debounced.  
+Note: This call is made *before* `scaler.stageW` and `scaler.stageH` properties have been updated.
+
+Callbacks will receive the following parameters:
+- *stageW* (int) the new stage width
+- *stageH* (int) the new stage height
+
+Usage:
+```js
+
+scaler.on('resize_immediate', onStageResize);
+
+function onStageResizeImmediate(stageW, stageH){
+  
+  // ...
+  
+}
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
