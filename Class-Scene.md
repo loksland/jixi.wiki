@@ -97,14 +97,16 @@ dispose(){
 
 ### shouldReloadOnStageResize(stageW, stageH) 
 
-Override this method and return false to prevent the *nav* from automatically reloading the scene 
+Override this method and return `false` to prevent the *nav* from automatically reloading the scene 
 when a stage resize is detected. 
 
 Usage:
 ```js
 shouldReloadOnStageResize(stageW, stageH){
   
-  return false;
+  // Do something with new dimensions (also available via scaler.stageW, scaler.stageH)
+  
+  return false; // Cancel automatic reload
   
 }
 ```

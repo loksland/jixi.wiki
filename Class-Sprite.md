@@ -4,7 +4,6 @@
 Sprites can be created based on PSD art that support multiple sub display objects and complex functionality.
 
 - Sprites can be extended from `PIXI.Sprite` or `PIXI.Container`
-- `PIXI.Container` is recommended for sprites that have children display objects loaded from the art.
 
 - The `init()` method is called automatically when the sprite is loaded from the  `.fromTx()` method, and is called after PSD projection is applied
 

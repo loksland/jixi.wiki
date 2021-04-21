@@ -1,6 +1,6 @@
 # Utils 
 
-### jx.utils.angleDegsBetweenPoints(ptA, ptB) : *Number*
+### utils.angleDegsBetweenPoints(ptA, ptB) : *Number*
 
 Returns the angle from ptA to ptB, in degrees. Set up art facing to the right to plug the resulting value straight into the sprite's `angle` property.
 
@@ -19,7 +19,7 @@ Arguments:
 Returns:
 - (Number) The angle in degrees
 
-### jx.utils.projectFromPointDeg(pt, angleDegs, dist) : *Number*
+### utils.projectFromPointDeg(pt, angleDegs, dist) : *Number*
 
 Projects from given origin at angle and distance and returns the resultant position.
 
@@ -40,7 +40,7 @@ Returns:
 - (PIXI.Point) The resulting position
 
 
-### jx.wait(this, delay, callback, arguments) 
+### utils.wait(this, delay, callback, arguments) 
 
 Convenience reference for `TweenMax.delayedCall`
 
@@ -50,9 +50,38 @@ Arguments:
 - `callback` (Function) The function to call after the delay.
 - `arguments` (Array, optional) Arguments to be applied to the callback.
 
-### jx.killWaitsFor(callback)
+### utils.killWaitsFor(callback)
 
 Cancels queued wait call for given callback function.
 
-Arguments:
+Arguments
 - `callback` (function) The function of the queued delay call.
+
+
+### utils.darkenCol(col, amt)
+
+Darken supplied colour by given percentage.
+
+- `col` (color) subject color
+- `amt` (integer) darken amount from 0-100.
+
+Example
+```js
+utils.darkenCol(0xff3300, 50); // 50% darken red
+```
+
+### utils.lightenCol(col, amt)
+
+Lighten supplied colour by given percentage.
+
+- `col` (color) subject color
+- `amt` (integer) lighten amount from 0-100.
+
+### utils.shuffle(array)
+
+Shuffles supplied array and returns a new array.
+
+Example
+```js
+deck = shuffle(deck);
+```
